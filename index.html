@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Personal Hub</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .card {
+      background-color: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+
+    .themes {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      color: white;
+      background-color: var(--accent);
+      transition: transform 0.1s;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .link-box {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      background-color: rgba(255, 255, 255, 0.06);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .link-box:hover {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      height: 100px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      background: rgba(0, 0, 0, 0.15);
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    #status {
+      font-size: 13px;
+      color: var(--muted);
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Welcome to My Hub</h1>
+      <p>My very first website! Pick a theme color below.</p>
+      <div class="themes">
+        <button onclick="setTheme('black')" style="background:#111827; border:1px solid #374151;">Black</button>
+        <button onclick="setTheme('white')" style="background:#f1f5f9; color:#0f172a;">White</button>
+        <button onclick="setTheme('red')" style="background:#dc2626;">Red</button>
+        <button onclick="setTheme('blue')" style="background:#2563eb;">Blue</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Favorite Places</h2>
+      <div class="links">
+        <a class="link-box" href="https://www.youtube.com" target="_blank">YouTube</a>
+        <a class="link-box" href="https://github.com" target="_blank">GitHub</a>
+        <a class="link-box" href="https://www.roblox.com" target="_blank">Roblox</a>
+        <a class="link-box" href="https://www.google.com" target="_blank">Google</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Quick Notes</h2>
+      <textarea id="noteInput" placeholder="Write a reminder or idea here..."></textarea>
+      <button onclick="saveNote()">Save Note</button>
+      <span id="status"></span>
+    </div>
+  </div>
+
+  <script>
+    const themes = {
+      black: { bg: "#09090b", card: "#18181b", text: "#fafafa", muted: "#a1a1aa", accent: "#52525b" },
+      white: { bg: "#f8fafc", card: "#ffffff", text: "#0f172a", muted: "#475569", accent: "#0f172a" },
+      red:   { bg: "#2b0a0a", card: "#451212", text: "#fef2f2", muted: "#fca5a5", accent: "#ef4444" },
+      blue:  { bg: "#0f172a", card: "#1e293b", text: "#f8fafc", muted: "#94a3b8", accent: "#3b82f6" }
+    };
+
+    function setTheme(name) {
+      const t = themes[name];
+      document.documentElement.style.setProperty("--bg", t.bg);
+      document.documentElement.style.setProperty("--card", t.card);
+      document.documentElement.style.setProperty("--text", t.text);
+      document.documentElement.style.setProperty("--muted", t.muted);
+      document.documentElement.style.setProperty("--accent", t.accent);
+    }
+
+    const noteInput = document.getElementById("noteInput");
+    const status = document.getElementById("status");
+
+    noteInput.value = localStorage.getItem("myFirstNote") || "";
+
+    function saveNote() {
+      localStorage.setItem("myFirstNote", noteInput.value);
+      status.textContent = "Saved!";
+      setTimeout(() => status.textContent = "", 2000);
+    }
+  </script>
+</body>
+</html>
